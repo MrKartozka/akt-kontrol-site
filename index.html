@@ -33,8 +33,9 @@
               Программа на вашем компьютере сравнивает выплаты с выпиской банка и показывает, где и на сколько копеек не сошлось.
             </p>
             <div class="hero-cta">
-              <a class="btn btn-solid" href="#pilot-request">Попробовать бесплатно</a>
-              <span class="cta-note">Без интернета, паролей и передачи выписок</span>
+              <a class="btn btn-solid" href="https://github.com/MrKartozka/akt-kontrol-site/releases/download/v0.2.0-pilot/AktKontrol-v0.2.0-win-x64.zip">Скачать пробную версию</a>
+              <a class="btn" href="https://t.me/prostoDev" target="_blank" rel="noopener">Написать в Телеграм</a>
+              <span class="cta-note">Бесплатно · Без интернета и паролей</span>
             </div>
           </div>
 
@@ -133,7 +134,9 @@
         <div class="wrap band-grid">
           <div>
             <h2 class="band-label">Получить программу</h2>
-            <p class="band-desc">Оставьте контакт — пришлю файл для компьютера и короткую подсказку.</p>
+            <p class="band-desc">
+              Можно сразу <a href="https://github.com/MrKartozka/akt-kontrol-site/releases/download/v0.2.0-pilot/AktKontrol-v0.2.0-win-x64.zip">скачать архив для компьютера</a> (проверочный код — <a href="https://github.com/MrKartozka/akt-kontrol-site/releases/tag/v0.2.0-pilot" target="_blank" rel="noopener">на странице выпуска</a>) или написать мне в <a href="https://t.me/prostoDev" target="_blank" rel="noopener">Телеграм @prostoDev</a>.
+            </p>
           </div>
 
           <form class="pilot-form" id="leadForm" novalidate>
@@ -193,7 +196,9 @@
           <a href="./privacy.html">Обработка данных</a>
         </div>
         <p style="margin: 0 0 6px;">
-          Разработчик (самозанятый, Россия): <a href="mailto:mrkartozka@mail.ru">mrkartozka@mail.ru</a>
+          Разработчик (самозанятый, Россия):
+          <a href="https://t.me/prostoDev" target="_blank" rel="noopener">Телеграм @prostoDev</a> ·
+          <a href="mailto:mrkartozka@mail.ru">mrkartozka@mail.ru</a>
         </p>
         <p style="margin: 0;">
           АктКонтроль — независимая программа (пробная версия). Не связана с Вайлдберриз и ООО «РВБ».
@@ -230,10 +235,22 @@
         intro.textContent = 'Готово. ';
         out.appendChild(intro);
 
+        var tgLink = document.createElement('a');
+        tgLink.href = 'https://t.me/prostoDev';
+        tgLink.target = '_blank';
+        tgLink.rel = 'noopener';
+        tgLink.style.fontWeight = '600';
+        tgLink.textContent = 'Написать в Телеграм (@prostoDev)';
+        out.appendChild(tgLink);
+
+        var sep0 = document.createElement('span');
+        sep0.textContent = ', ';
+        out.appendChild(sep0);
+
         var link = document.createElement('a');
         link.href = mailto;
         link.style.fontWeight = '600';
-        link.textContent = 'Открыть письмо';
+        link.textContent = 'открыть письмо';
         out.appendChild(link);
 
         var sep = document.createElement('span');
