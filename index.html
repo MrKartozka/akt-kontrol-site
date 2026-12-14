@@ -3,15 +3,15 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>АктКонтроль — Локальная проверка актов сверки Wildberries (ООО «РВБ») с банком</title>
+    <title>АктКонтроль — Проверка акта сверки Wildberries с выпиской банка</title>
     <meta
       name="description"
-      content="Локальная Windows-утилита для бухгалтеров и продавцов Wildberries: сверяет акт сверки ООО «РВБ» с выпиской 1CClientBankExchange до копейки и готовит предварительный черновик таблицы расхождений без загрузки файлов в облако."
+      content="Программа для Windows: локально сверяет акт Wildberries с банковской выпиской до копейки и готовит таблицу расхождений в Excel."
     />
-    <meta property="og:title" content="АктКонтроль — Локальная проверка актов сверки Wildberries" />
+    <meta property="og:title" content="АктКонтроль — Проверка акта сверки Wildberries" />
     <meta
       property="og:description"
-      content="100% офлайн-проверка акта сверки WB с банковской выпиской на Windows. Без API-токена и без подписки. Пилотная версия v0.2.0."
+      content="Загрузите акт WB и выписку банка — найдите расхождения до копейки локально на Windows. Без токенов и облака."
     />
     <meta property="og:type" content="website" />
     <link rel="stylesheet" href="./styles.css" />
@@ -21,244 +21,165 @@
       <div class="container header-inner">
         <a class="logo" href="./index.html">
           <span>АктКонтроль</span>
-          <span class="badge-pilot">Пилот v0.2.0</span>
+          <span class="pill-pilot">Пилот v0.2.0</span>
         </a>
         <nav class="top-nav" aria-label="Навигация">
-          <a href="#workflow">Как работает</a>
-          <a href="#screens">Интерфейс</a>
-          <a href="#security">Безопасность</a>
-          <a href="#pricing">Условия</a>
+          <a href="#how">Как работает</a>
+          <a href="#pricing">Цены</a>
           <a href="#faq">Вопросы</a>
-          <a href="#pilot-request">Пилот</a>
+          <a class="btn btn-primary btn-sm" href="#pilot-request">Попробовать бесплатно</a>
         </nav>
       </div>
     </header>
 
     <main>
       <section class="hero">
-        <div class="container hero-grid">
-          <div>
-            <span class="eyebrow">100% локально на Windows · Без API-токена WB · Точный расчёт в копейках</span>
-            <h1>Проверьте акт сверки Wildberries с банковской выпиской и соберите черновик таблицы расхождений</h1>
-            <p class="lead">
-              Настольная программа для бухгалтеров маркетплейсов и селлеров. Загрузите акт сверки (XLSX, CSV или текстовый PDF) и выписку <code>1CClientBankExchange (.txt)</code> — получите список расхождений, дубликатов, разбивок платежей и исходную строку по каждой сумме.
-            </p>
-            <div class="cta-row">
-              <a class="btn btn-primary" href="#pilot-request">Запросить бесплатный пилот</a>
-              <a class="btn" href="#screens">Посмотреть реальный интерфейс</a>
-            </div>
-            <p style="font-size: 13px; color: var(--muted); margin: 0;">
-              <strong>Честный статус (Пилот v0.2.0):</strong> алгоритмы проверены автотестами на синтетических данных, но ещё проходят валидацию на реальных актах WB. Программа не заменяет бухгалтера и формирует <strong>предварительный черновик таблицы расхождений</strong>, а не официальный бланк Wildberries.
-            </p>
-          </div>
-
-          <aside class="deadline-box">
-            <h2>Регламент сверки Wildberries (289-ФЗ и Раздел 23 оферты)</h2>
-            <ul>
-              <li>По <strong>289-ФЗ</strong> и <strong>Разделу 23 оферты Wildberries</strong> площадка регулярно размещает акты сверки в ЛК по всем договорам на ИНН продавца.</li>
-              <li>Срок проверки — <strong>15 календарных дней от даты размещения конкретного акта в ЛК</strong>, затем <strong>5 календарных дней</strong> после направления документа в ЭДО.</li>
-              <li>Если не направить мотивированные возражения в установленный для вашего акта срок, документ считается принятым без возражений.</li>
-              <li>Вручную сверять выплаты, разбивки платежей, старый договор ООО «Вайлдберриз» и новый ООО «РВБ» — долго и легко пропустить копеечные разницы.</li>
-            </ul>
-          </aside>
-        </div>
-      </section>
-
-      <section class="block" id="for-whom">
         <div class="container">
-          <h2>Для кого создан АктКонтроль</h2>
-          <p class="section-sub">Узкий локальный инструмент без облачного SaaS, без API-токена и без доработки 1С.</p>
-          <div class="grid-3">
-            <div class="card">
-              <h3>Бухгалтеры маркетплейсов</h3>
-              <p>Быстрая первичная сверка акта WB с банковской выпиской 1С прямо на своём ПК, разделение договоров и трассировка каждой суммы до исходной строки.</p>
-            </div>
-            <div class="card">
-              <h3>Бухгалтерские компании</h3>
-              <p>Единый XLSX-черновик таблицы расхождений и перечень недостающих УПД / отчётов реализации для проверки клиентом или юристом.</p>
-            </div>
-            <div class="card">
-              <h3>Селлеры (ИП и ООО)</h3>
-              <p>Понятный ответ на вопрос «все ли указанные в акте выплаты реально поступили на расчётный счёт» перед подписанием акта в ЭДО.</p>
-            </div>
-          </div>
-        </div>
-      </section>
-
-      <section class="block" id="workflow">
-        <div class="container">
-          <h2>Как проходит проверка за 3 шага</h2>
-          <p class="section-sub">Детерминированные алгоритмы в целых копейках — без LLM и галлюцинаций в суммах.</p>
-          <div class="grid-3">
-            <div class="card">
-              <h3>1. Загрузите файлы локально</h3>
-              <p>Акт сверки WB (XLSX, CSV или PDF с текстовым слоем) + выписка банка (<code>1CClientBankExchange .txt</code>, XLSX или CSV). При необходимости добавьте еженедельные отчёты и УПД.</p>
-            </div>
-            <div class="card">
-              <h3>2. Программа разберёт и сверит</h3>
-              <p>Проверит арифметику начального/конечного сальдо по каждому договору (ООО «РВБ» и ООО «Вайлдберриз»), найдёт точные совпадения, разбивки 1-к-N, расхождения от 1 копейки, дубликаты и переходящие периоды.</p>
-            </div>
-            <div class="card">
-              <h3>3. Проверьте источники и выгрузите</h3>
-              <p>Нажмите на любую строку — справа откроются исходные строки акта и выписки. Выгрузите предварительный черновик таблицы расхождений в XLSX или CSV для проверки бухгалтером.</p>
-            </div>
-          </div>
-        </div>
-      </section>
-
-      <section class="block" id="screens">
-        <div class="container">
-          <h2>Реальный интерфейс приложения (на синтетических демо-данных)</h2>
-          <p class="section-sub">
-            Скриншоты сняты напрямую с работающего Windows-приложения АктКонтроль v0.2.0 (Electron 45.7.0) на вымышленном демонстрационном комплекте. Не являются реальным клиентским кейсом.
+          <h1>Сверьте акт Wildberries с выпиской банка</h1>
+          <p class="hero-lead">
+            Программа для Windows находит расхождения до копейки и показывает, из какой строки документа они взялись.
           </p>
-          <div class="screen-gallery">
-            <figure class="screen-card">
-              <img src="./assets/screen-upload.png" alt="Экран загрузки документов в АктКонтроль" />
-              <figcaption>Шаг 1. Понятный экран загрузки: акт WB, выписка 1CClientBankExchange, доп. первичка и кнопка демо-комплекта.</figcaption>
-            </figure>
-            <figure class="screen-card">
-              <img src="./assets/screen-review.png" alt="Таблица сверки и панель исходных строк в АктКонтроль" />
-              <figcaption>Шаг 2. Проверка сальдо по двум договорам (ООО «РВБ» и ООО «Вайлдберриз»), поиск, фильтры и инспектор исходных строк справа.</figcaption>
-            </figure>
+          <div class="hero-actions">
+            <a class="btn btn-primary" href="#pilot-request">Попробовать бесплатно</a>
+            <a class="btn" href="#how">Как это работает</a>
           </div>
+          <p class="hero-trust">
+            Работает на вашем ПК без интернета · Пароли и токены WB не нужны · Первая проверка — 0 ₽
+          </p>
+
+          <figure class="hero-frame">
+            <img
+              src="./assets/screen-review.png"
+              alt="Интерфейс АктКонтроль: таблица расхождений и исходные строки"
+            />
+            <figcaption class="hero-caption">
+              Реальный интерфейс программы на тестовых данных: слева — найденные расхождения, справа — исходные строки акта и банка.
+            </figcaption>
+          </figure>
         </div>
       </section>
 
-      <section class="block" id="security">
+      <section class="section" id="how">
         <div class="container">
-          <h2>Безопасность и честные ограничения пилота</h2>
-          <div class="grid-2">
-            <div class="card">
-              <h3>Локальная обработка без передачи выписок</h3>
-              <p>
-                • Файлы обрабатываются <strong>только на вашем компьютере</strong> — внешняя сеть заблокирована внутри приложения.<br />
-                • <strong>API-токен Wildberries и доступы к банку не требуются.</strong><br />
-                • На этапе пилота бухгалтер может <strong>запускать программу самостоятельно локально</strong> и не пересылать банковские выписки разработчику.<br />
-                • Защита от ZIP-бомб XLSX, формульных инъекций в Excel и повреждённых файлов.<br />
-                • Программа не подписывает документы и не отправляет возражения в ЛК WB автоматически.
+          <h2 class="section-title">Три простых шага</h2>
+          <div class="grid-3">
+            <div>
+              <span class="step-num">1</span>
+              <h3 class="item-title">Загрузите два файла</h3>
+              <p class="item-text">Акт сверки из Wildberries и выписку из вашего банка (1С, Excel или CSV).</p>
+            </div>
+            <div>
+              <span class="step-num">2</span>
+              <h3 class="item-title">Проверьте расхождения</h3>
+              <p class="item-text">Программа сверит каждую выплату, разделит договоры и покажет разницу в копейках.</p>
+            </div>
+            <div>
+              <span class="step-num">3</span>
+              <h3 class="item-title">Скачайте таблицу</h3>
+              <p class="item-text">Готовый черновик в Excel для проверки бухгалтером и ответа на акт в срок.</p>
+            </div>
+          </div>
+
+          <div class="preview-secondary">
+            <img
+              src="./assets/screen-upload.png"
+              alt="Экран загрузки файлов в АктКонтроль"
+            />
+            <div>
+              <h3 class="item-title" style="font-size: 20px; margin-bottom: 10px;">
+                Файлы не покидают ваш компьютер
+              </h3>
+              <p class="item-text" style="font-size: 15px; margin-bottom: 14px;">
+                Внутри программы отключён выход в интернет. Выписки не уходят в облако или нейросети — всё считается на вашем компьютере.
+              </p>
+              <p class="item-text" style="font-size: 14px;">
+                На этапе пилота бухгалтер запускает программу сам на своём ПК, без пересылки банковских файлов разработчику.
               </p>
             </div>
-            <div class="card">
-              <h3>Ограничения пилотной версии v0.2.0</h3>
-              <p>
-                • Точность ядра подтверждена на синтетике, но <strong>требует проверки на реальных актах WB</strong> — поэтому сейчас идёт бесплатный пилот.<br />
-                • Отсутствие совпадения по банку <strong>не означает автоматически ошибку WB</strong> — удержания, логистика, штрафы и взаимозачёты выносятся в список недостающей первички.<br />
-                • Скан-PDF (без текстового слоя) не распознаются OCR; устаревший бинарный `.xls` нужно пересохранить в `.xlsx`.<br />
-                • Пилотная сборка Windows не имеет коммерческой EV-подписи (публикуется SHA-256; отключать антивирус не просим).
-              </p>
-            </div>
           </div>
         </div>
       </section>
 
-      <section class="block" id="pricing">
+      <section class="section section-subtle" id="pricing">
         <div class="container">
-          <h2>Тестовые условия (гипотеза цены, без обязательной подписки)</h2>
-          <p class="section-sub">На этапе пилота оплата через сайт не принимается. После подтверждения точности на реальных актах планируется официальная оплата самозанятому с чеком ФНС «Мой налог» (ЮKassa).</p>
-          <div class="grid-3">
-            <div class="card price-card">
-              <div>
-                <h3>Пилотная проверка</h3>
-                <div class="price-val">0 ₽</div>
-                <p class="price-note">Локальный запуск программы на вашем ПК или проверка 1 обезличенного комплекта в обмен на обратную связь бухгалтера.</p>
-              </div>
-              <a class="btn btn-primary" href="#pilot-request">Запросить пилот</a>
+          <h2 class="section-title">Простые условия без подписки</h2>
+          <div class="price-grid">
+            <div class="price-card featured">
+              <div class="price-name">Пилот (сейчас)</div>
+              <div class="price-amount">0 ₽</div>
+              <p class="price-note">Бесплатная проверка 1 акта в обмен на обратную связь бухгалтера.</p>
             </div>
-            <div class="card price-card">
-              <div>
-                <h3>Один акт сверки</h3>
-                <div class="price-val">990 ₽</div>
-                <p class="price-note">Планируемая разовая стоимость после завершения пилота — без подписки и автосписаний.</p>
-              </div>
-              <a class="btn" href="#pilot-request">Оставить предзаявку</a>
+            <div class="price-card">
+              <div class="price-name">Один акт</div>
+              <div class="price-amount">990 ₽</div>
+              <p class="price-note">Планируемая разовая цена после пилота. Без автосписаний.</p>
             </div>
-            <div class="card price-card">
-              <div>
-                <h3>Пакет до 5 актов</h3>
-                <div class="price-val">2 490 ₽</div>
-                <p class="price-note">Планируемый пакет для бухгалтеров и селлеров с несколькими юрлицами или периодами.</p>
-              </div>
-              <a class="btn" href="#pilot-request">Оставить предзаявку</a>
+            <div class="price-card">
+              <div class="price-name">Пакет 5 актов</div>
+              <div class="price-amount">2 490 ₽</div>
+              <p class="price-note">Для бухгалтеров и продавцов с несколькими ИП или периодами.</p>
             </div>
+          </div>
+          <p class="muted-footnote">
+            Сейчас оплата на сайте не принимается — программа проходит проверку на реальных актах Wildberries.
+          </p>
+        </div>
+      </section>
+
+      <section class="section" id="pilot-request">
+        <div class="container">
+          <div class="form-wrap">
+            <h2 class="section-title" style="margin-bottom: 10px;">Получить бесплатный пилот</h2>
+            <p class="item-text" style="font-size: 15px; margin-bottom: 24px;">
+              Оставьте контакт — пришлю программу для Windows и короткую инструкцию.
+            </p>
+
+            <form class="pilot-form" id="leadForm" novalidate>
+              <div class="field">
+                <label for="f-name">Как к вам обращаться *</label>
+                <input id="f-name" name="name" type="text" required placeholder="Имя или компания" />
+              </div>
+              <div class="field">
+                <label for="f-contact">Куда прислать программу (почта или Telegram) *</label>
+                <input id="f-contact" name="contact" type="text" required placeholder="email@domain.ru или @username" />
+              </div>
+              <div class="field">
+                <label for="f-note">Комментарий (необязательно)</label>
+                <textarea id="f-note" name="note" rows="2" placeholder="Например: бухгалтер WB, акт в Excel"></textarea>
+              </div>
+              <label class="consent-row">
+                <input id="f-consent" type="checkbox" required />
+                <span>Согласен на использование контакта только для ответа (<a href="./privacy.html">обработка данных</a>).</span>
+              </label>
+              <div>
+                <button type="submit" class="btn btn-primary">Сформировать заявку</button>
+              </div>
+              <div class="form-result" id="formResult" role="status"></div>
+            </form>
           </div>
         </div>
       </section>
 
-      <section class="block" id="pilot-request">
+      <section class="section section-subtle" id="faq">
         <div class="container">
-          <h2>Запрос на бесплатный пилот</h2>
-          <p class="section-sub">Вы можете протестировать portable-сборку самостоятельно на своём ПК (без отправки выписок разработчику) либо передать обезличенный комплект для совместной сверки.</p>
-
-          <form class="pilot-form card" id="leadForm" novalidate>
-            <div class="field">
-              <label for="f-name">Ваше имя или компания *</label>
-              <input id="f-name" name="name" type="text" required placeholder="Например, Анна / Бухгалтерия МП" />
-            </div>
-            <div class="field">
-              <label for="f-role">Ваша роль *</label>
-              <select id="f-role" name="role" required>
-                <option value="accountant">Бухгалтер маркетплейсов / аутсорс-компания</option>
-                <option value="seller">Селлер (ИП / ООО)</option>
-                <option value="partner">Партнёр / юрист / интегратор 1С</option>
-              </select>
-            </div>
-            <div class="field">
-              <label for="f-contact">Контакт для ответа (Email или мессенджер) *</label>
-              <input id="f-contact" name="contact" type="text" required placeholder="email@domain.ru или контакт" />
-            </div>
-            <div class="field">
-              <label for="f-note">Кратко о задаче (необязательно)</label>
-              <textarea id="f-note" name="note" rows="3" placeholder="Формат акта WB (XLSX/PDF), банк выписки, нужен ли локальный запуск у себя"></textarea>
-            </div>
-            <label style="display: flex; gap: 8px; align-items: flex-start; font-size: 13px; color: var(--muted);">
-              <input id="f-consent" type="checkbox" required style="width: auto; margin-top: 3px;" />
-              <span>Соглашаюсь на обработку указанного делового контакта исключительно для ответа по заявке (<a href="./privacy.html">сведения об обработке данных</a>).</span>
-            </label>
-            <button type="submit" class="btn btn-primary">Сформировать заявку</button>
-            <div class="form-result" id="formResult" role="status"></div>
-          </form>
-        </div>
-      </section>
-
-      <section class="block" id="faq">
-        <div class="container">
-          <h2>Ответы на частые вопросы</h2>
-          <details class="faq-item">
-            <summary>Нужно ли передавать разработчику банковскую выписку или API-токен WB?</summary>
-            <p>Нет. API-токен WB не используется, а для пилотного тестирования вы можете запустить portable-программу самостоятельно на своём компьютере (сеть заблокирована) и сообщить только обезличенные замечания по форматам и суммам.</p>
-          </details>
-          <details class="faq-item">
-            <summary>Почему Windows SmartScreen может показать предупреждение при запуске .exe?</summary>
-            <p>Международные удостоверяющие центры не выдают коммерческие EV-сертификаты подписи кода самозанятым. На этапе пилота сборка распространяется без EV-подписи с публикацией контрольной суммы SHA-256. Мы не просим отключать антивирус.</p>
-          </details>
-          <details class="faq-item">
-            <summary>Является ли выгружаемый файл официальным протоколом Wildberries?</summary>
-            <p>Нет. Программа формирует предварительный черновик таблицы расхождений в XLSX/CSV с трассировкой строк для проверки бухгалтером перед подачей возражений в ЛК WB или ЭДО.</p>
-          </details>
-          <details class="faq-item">
-            <summary>Поддерживаются ли расчёты сразу по ООО «Вайлдберриз» и ООО «РВБ»?</summary>
-            <p>Да. Программа разделяет операции и проверяет арифметику начального и конечного сальдо отдельно по каждому контрагенту и договору.</p>
-          </details>
-        </div>
-      </section>
-
-      <section class="block">
-        <div class="container">
-          <h2>Руководства по сверке с Wildberries</h2>
-          <div class="grid-3">
-            <div class="card">
-              <h3><a href="./proverka-akta-sverki-wildberries.html">Проверка акта сверки Wildberries</a></h3>
-              <p>Порядок действий в 15-дневный срок по Разделу 23 оферты и 289-ФЗ: сальдо, договоры, проверка выплат.</p>
-            </div>
-            <div class="card">
-              <h3><a href="./protokol-rashozhdeniy-wildberries.html">Протокол расхождений Wildberries</a></h3>
-              <p>Что включить в таблицу разногласий с привязкой к строкам первичных документов.</p>
-            </div>
-            <div class="card">
-              <h3><a href="./sverka-vyplat-wildberries-s-bankom.html">Сверка выплат WB с банком</a></h3>
-              <p>Как выгрузить 1CClientBankExchange (.txt), отловить разбивки платежей, копеечные разницы и небанковские удержания.</p>
-            </div>
+          <h2 class="section-title">Частые вопросы</h2>
+          <div class="faq-list">
+            <details class="faq-item">
+              <summary>Нужно ли передавать вам выписку из банка или токен Wildberries?</summary>
+              <p>Нет. Токен WB не используется, а программу вы запускаете сами на своём компьютере — ваши файлы остаются только у вас.</p>
+            </details>
+            <details class="faq-item">
+              <summary>Какие форматы файлов подходят?</summary>
+              <p>Акт сверки в Excel (.xlsx), CSV или текстовом PDF. Выписка из любого банка РФ — в формате 1С (.txt), Excel или CSV. Скан-PDF (картинки) пока не поддерживаются.</p>
+            </details>
+            <details class="faq-item">
+              <summary>Это официальный протокол расхождений Wildberries?</summary>
+              <p>Нет. Программа формирует предварительную таблицу расхождений в Excel для проверки бухгалтером перед ответом в личном кабинете Wildberries или ЭДО (обычно на ответ даётся 15 дней от даты размещения акта в ЛК и 5 дней в ЭДО).</p>
+            </details>
+            <details class="faq-item">
+              <summary>Почему Windows может показать предупреждение при первом запуске?</summary>
+              <p>На этапе пилота у файла пока нет платной цифровой подписи (самозанятым её не выдают). Мы публикуем контрольную сумму SHA-256 и никогда не просим отключать антивирус.</p>
+            </details>
           </div>
         </div>
       </section>
@@ -267,16 +188,16 @@
     <footer class="site-footer">
       <div class="container">
         <div class="footer-links">
-          <a href="./proverka-akta-sverki-wildberries.html">Проверка акта сверки WB</a>
-          <a href="./protokol-rashozhdeniy-wildberries.html">Протокол расхождений WB</a>
-          <a href="./sverka-vyplat-wildberries-s-bankom.html">Сверка выплат с банком</a>
+          <a href="./proverka-akta-sverki-wildberries.html">Проверка акта сверки</a>
+          <a href="./protokol-rashozhdeniy-wildberries.html">Протокол расхождений</a>
+          <a href="./sverka-vyplat-wildberries-s-bankom.html">Сверка с банком</a>
           <a href="./privacy.html">Обработка данных</a>
         </div>
         <p style="margin: 0 0 6px;">
-          <strong>Контакты разработчика (самозанятый, плательщик НПД, РФ):</strong> Email: <a href="mailto:mrkartozka@mail.ru">mrkartozka@mail.ru</a> (на этапе бесплатного пилота оплата на сайте не принимается; полные реквизиты и ИНН предоставляются до заключения платной сделки).
+          Разработчик (самозанятый, РФ): <a href="mailto:mrkartozka@mail.ru">mrkartozka@mail.ru</a>
         </p>
         <p style="margin: 0;">
-          АктКонтроль — независимое программное обеспечение. Не является официальным продуктом ООО «РВБ» (Wildberries). Все названия товарных знаков принадлежат их правообладателям и используются исключительно для указания совместимости форматов.
+          АктКонтроль — независимая программа (пилот v0.2.0). Не является официальным продуктом Wildberries (ООО «РВБ»).
         </p>
       </div>
     </footer>
@@ -285,7 +206,6 @@
       document.getElementById('leadForm').addEventListener('submit', function (e) {
         e.preventDefault();
         var name = document.getElementById('f-name').value.trim();
-        var role = document.getElementById('f-role').value;
         var contact = document.getElementById('f-contact').value.trim();
         var note = document.getElementById('f-note').value.trim();
         var consent = document.getElementById('f-consent').checked;
@@ -303,8 +223,6 @@
         var plainText =
           'Заявка на пилот АктКонтроль\nИмя/компания: ' +
           name +
-          '\nРоль: ' +
-          role +
           '\nКонтакт: ' +
           contact +
           '\nКомментарий: ' +
@@ -317,13 +235,13 @@
         out.textContent = '';
 
         var intro = document.createElement('span');
-        intro.textContent = 'Заявка сформирована. ';
+        intro.textContent = 'Готово. ';
         out.appendChild(intro);
 
         var link = document.createElement('a');
         link.href = mailto;
-        link.style.fontWeight = '700';
-        link.textContent = 'Открыть в почтовом клиенте';
+        link.style.fontWeight = '600';
+        link.textContent = 'Отправить по почте';
         out.appendChild(link);
 
         var sep = document.createElement('span');
@@ -332,10 +250,8 @@
 
         var copyBtn = document.createElement('button');
         copyBtn.type = 'button';
-        copyBtn.className = 'btn';
-        copyBtn.style.padding = '5px 10px';
-        copyBtn.style.fontSize = '13px';
-        copyBtn.textContent = 'Скопировать текст заявки';
+        copyBtn.className = 'btn btn-sm';
+        copyBtn.textContent = 'Скопировать текст';
         copyBtn.addEventListener('click', function () {
           if (navigator.clipboard && navigator.clipboard.writeText) {
             navigator.clipboard.writeText(plainText).then(function () {
