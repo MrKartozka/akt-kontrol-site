@@ -12,19 +12,19 @@
   </head>
   <body>
     <header class="site-header">
-      <div class="container header-inner">
-        <a class="logo" href="./index.html"><span>АктКонтроль</span><span class="badge-pilot">Пилот v0.2.0</span></a>
-        <nav class="top-nav"><a href="./index.html">На главную</a><a href="./proverka-akta-sverki-wildberries.html">Проверка акта</a><a href="./protokol-rashozhdeniy-wildberries.html">Протокол расхождений</a></nav>
+      <div class="wrap header-bar">
+        <a class="brand" href="./index.html">АктКонтроль<span class="brand-note">Пробная версия</span></a>
+        <nav class="nav"><a href="./index.html">На главную</a><a href="./proverka-akta-sverki-wildberries.html">Проверка акта</a><a href="./protokol-rashozhdeniy-wildberries.html">Таблица расхождений</a></nav>
       </div>
     </header>
     <main class="container" style="padding: 36px 20px 56px; max-width: 860px;">
       <h1>Сверка выплат Wildberries с банковской выпиской</h1>
-      <p class="lead">Стандартный файл <code>1CClientBankExchange (.txt)</code> выгружается из Сбера, Т-Банка, Точки, Альфа-Банка, ВТБ и Модульбанка и содержит точные ИНН, номера платёжных поручений и даты зачисления.</p>
+      <p class="lead">Стандартная банковская выгрузка для 1С (<code>.txt</code>) скачивается из Сбера, Т-Банка, Точки, Альфа-Банка, ВТБ и Модульбанка и содержит точные ИНН, номера платёжных поручений и даты зачисления.</p>
       <div class="card" style="margin-bottom: 18px;">
         <h3>Типовые причины ложных и реальных расхождений</h3>
         <p>• <strong>Сдвиг даты на 1–3 дня:</strong> списание в акте WB и зачисление в банке приходятся на соседние дни.<br />• <strong>Разбивка выплаты:</strong> одна строка в акте приходит двумя платёжными поручениями.<br />• <strong>Одинаковые суммы без номера п/п:</strong> требуют ручного выбора, чтобы не исказить сальдо.<br />• <strong>Смена юрлица:</strong> ИНН 9714053621 (ООО «РВБ») и ИНН 7721546864 (ООО «Вайлдберриз»).</p>
       </div>
-      <p><a class="btn btn-primary" href="./index.html#pilot-request">Протестировать сверку локально</a></p>
+      <p><a class="btn btn-solid" href="./index.html#pilot-request">Получить пробную версию</a></p>
     </main>
   </body>
 </html>
