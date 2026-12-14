@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://mrkartozka.github.io/akt-kontrol-site/sitemap.xml

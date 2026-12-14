@@ -1,0 +1,38 @@
+<!doctype html>
+<html lang="ru">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Проверка акта сверки Wildberries за 15 дней — инструкция и локальная утилита АктКонтроль</title>
+    <meta
+      name="description"
+      content="Как проверить акт сверки Wildberries (ООО «РВБ») в 2026 году по Разделу 23 оферты и 289-ФЗ: пошаговый алгоритм проверки сальдо, договоров и выплат."
+    />
+    <link rel="stylesheet" href="./styles.css" />
+  </head>
+  <body>
+    <header class="site-header">
+      <div class="container header-inner">
+        <a class="logo" href="./index.html"><span>АктКонтроль</span><span class="badge-pilot">Пилот v0.2.0</span></a>
+        <nav class="top-nav"><a href="./index.html">На главную</a><a href="./protokol-rashozhdeniy-wildberries.html">Протокол расхождений</a><a href="./sverka-vyplat-wildberries-s-bankom.html">Сверка с банком</a></nav>
+      </div>
+    </header>
+    <main class="container" style="padding: 36px 20px 56px; max-width: 860px;">
+      <h1>Проверка акта сверки Wildberries: порядок действий в 15-дневный срок</h1>
+      <p class="lead">По 289-ФЗ и Разделу 23 оферты Wildberries регулярно размещает акты сверки в разделе «Документы» → «Акты сверки». Срок подачи возражений — 15 календарных дней от даты размещения конкретного акта в вашем ЛК.</p>
+      <div class="card" style="margin-bottom: 18px;">
+        <h3>1. Проверьте сроки и юрлица</h3>
+        <p>Отсчёт 15 календарных дней идёт с даты размещения акта в ЛК, после чего в ЭДО даётся ещё 5 календарных дней. Отдельно проверьте операции по <strong>ООО «Вайлдберриз»</strong> и <strong>ООО «РВБ»</strong> — акт может объединять все договоры на один ИНН.</p>
+      </div>
+      <div class="card" style="margin-bottom: 18px;">
+        <h3>2. Проверьте арифметику начального и конечного сальдо</h3>
+        <p>Перед поиском расхождений в строках убедитесь, что входящее сальдо совпадает со счётом 76 в вашей учётной системе, а конечное сальдо в акте арифметически равно <code>Начальное сальдо + Начисления − Выплаты и удержания</code>.</p>
+      </div>
+      <div class="card" style="margin-bottom: 18px;">
+        <h3>3. Разделите банковские выплаты и небанковские операции</h3>
+        <p>Выплаты на расчётный счёт проверяйте по выписке <code>1CClientBankExchange (.txt)</code> с запасом ±5 дней на банковский клиринг. Комиссии, логистика, хранение, штрафы и взаимозачёты проходят сальдированием и проверяются по УПД и еженедельным отчётам.</p>
+      </div>
+      <p><a class="btn btn-primary" href="./index.html#pilot-request">Проверить акт локально в АктКонтроль (Пилот)</a></p>
+    </main>
+  </body>
+</html>
