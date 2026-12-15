@@ -133,6 +133,31 @@
         </div>
       </section>
 
+      <section class="band" id="offers">
+        <div class="wrap band-grid">
+          <div>
+            <h2 class="band-label">Два направления сверки</h2>
+            <p class="band-desc">Проверяем, какая задача для вас сейчас острее — выберите в форме ниже.</p>
+          </div>
+          <div class="step-rows">
+            <div class="step-row">
+              <div class="step-idx">А</div>
+              <div>
+                <h3>Проверка акта сверки Вайлдберриз с банком <span style="font-size: 13px; color: var(--accent); font-weight: 600;">(готово)</span></h3>
+                <p>Сверка акта ООО «РВБ» / ООО «Вайлдберриз» с банковской выпиской (1С .txt, CSV; в Windows-версии также Excel и PDF). Можно проверить прямо сейчас в браузерном демо — полная предварительная проверка без выгрузки Excel.</p>
+              </div>
+            </div>
+            <div class="step-row">
+              <div class="step-idx">Б</div>
+              <div>
+                <h3>Еженедельная сверка отчётов реализации WB с банком <span style="font-size: 13px; color: var(--muted); font-weight: 600;">(проверяемая гипотеза)</span></h3>
+                <p>Если акты сверки вам ещё не пришли, а главная боль — еженедельные отчёты реализации, УПД и поступления на расчётный счёт: оставьте заявку, чтобы мы приоритетно запустили именно этот сценарий.</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
       <section class="band" id="pricing">
         <div class="wrap band-grid">
           <div>
@@ -169,6 +194,14 @@
           </div>
 
           <form class="pilot-form" id="leadForm" novalidate>
+            <div class="field">
+              <label for="f-scenario">Какая задача для вас актуальнее?</label>
+              <select id="f-scenario" name="scenario" style="width: 100%; padding: 11px 12px; border: 1px solid #c9c6bc; border-radius: 6px; background: var(--surface); color: var(--ink); font-family: inherit; font-size: 15px;">
+                <option value="Акт сверки WB + банк">Проверка акта сверки WB с банком (готово)</option>
+                <option value="Еженедельные отчёты WB + банк">Еженедельная сверка отчётов WB с банком (гипотеза)</option>
+                <option value="Комплексная сверка (акт + банк + УПД + отчёты)">Комплексная сверка всех документов WB (гипотеза)</option>
+              </select>
+            </div>
             <div class="field">
               <label for="f-name">Как к вам обращаться *</label>
               <input id="f-name" name="name" type="text" required placeholder="Ваше имя" />
@@ -255,8 +288,9 @@
           return;
         }
 
-        var subject = encodeURIComponent('Заявка на АктКонтроль — ' + name);
-        var plainText = 'Заявка на пробную версию АктКонтроль\nИмя: ' + name + '\nКонтакт: ' + contact;
+        var scenario = document.getElementById('f-scenario') ? document.getElementById('f-scenario').value : 'Акт сверки WB + банк';
+        var subject = encodeURIComponent('Заявка на АктКонтроль (' + scenario + ') — ' + name);
+        var plainText = 'Заявка на АктКонтроль\nСценарий: ' + scenario + '\nИмя: ' + name + '\nКонтакт: ' + contact;
         var mailto = 'mailto:mrkartozka@mail.ru?subject=' + subject + '&body=' + encodeURIComponent(plainText);
 
         out.style.display = 'block';
