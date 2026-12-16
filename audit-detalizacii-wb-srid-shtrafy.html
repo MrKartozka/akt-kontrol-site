@@ -1,0 +1,65 @@
+<!doctype html>
+<html lang="ru">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Аудит детализации отчёта Wildberries по SRID, штрафам и перемерам габаритов — АктКонтроль</title>
+    <meta
+      name="description"
+      content="Как локально проверить еженедельную детализацию Wildberries (.xlsx) без API-ключей: найти перемеры габаритов, двойную логистику по SRID, штрафы на счёт 91.02 и собрать обращение в поддержку."
+    />
+    <link rel="canonical" href="https://mrkartozka.github.io/akt-kontrol-site/audit-detalizacii-wb-srid-shtrafy.html" />
+    <link rel="stylesheet" href="./styles.css" />
+    <script type="text/javascript">
+      (function (m, e, t, r, i, k, a) {
+        m[i] = m[i] || function () { (m[i].a = m[i].a || []).push(arguments); };
+        m[i].l = 1 * new Date();
+        for (var j = 0; j < document.scripts.length; j++) { if (document.scripts[j].src === r) return; }
+        (k = e.createElement(t)), (a = e.getElementsByTagName(t)[0]), (k.async = 1), (k.src = r), a.parentNode.insertBefore(k, a);
+      })(window, document, 'script', 'https://mc.yandex.ru/metrika/tag.js', 'ym');
+      ym(115134685, 'init', { clickmap: false, trackLinks: true, accurateTrackBounce: true, webvisor: false });
+    </script>
+  </head>
+  <body>
+    <header class="site-header">
+      <div class="wrap header-bar">
+        <a class="brand" href="./index.html">АктКонтроль<span class="brand-note">Пробная версия</span></a>
+        <nav class="nav">
+          <a href="./index.html">На главную</a>
+          <a href="./proverka-akta-sverki-wildberries.html">Акт сверки</a>
+          <a href="./demo/index.html">Открыть демо</a>
+        </nav>
+      </div>
+    </header>
+    <main class="container" style="padding: 36px 20px 56px; max-width: 860px;">
+      <h1>Как проверить еженедельную детализацию Wildberries на штрафы, перемеры габаритов и двойную логистику</h1>
+      <p class="lead">
+        В сводном финансовом отчёте Wildberries за неделю все удержания свёрнуты в общие суммы. Найти конкретные переплаты за кубизатор (перемер габаритов), повторную доставку и корректировки задним числом можно только по файлу детализации (<code>.xlsx</code>) и полю <strong>SRID</strong>.
+      </p>
+
+      <div class="card" style="margin-bottom: 18px;">
+        <h3>1. Скачки логистики и перемеры габаритов</h3>
+        <p>Если на складе сканер замерил коробку с ошибкой, стоимость доставки по отдельным заказам одного и того же артикула подскакивает в 2–10 раз. Сравнивайте столбец <code>Услуги по доставке товара покупателю</code> с медианной стоимостью доставки по тому же артикулу (<code>Артикул поставщика</code> / <code>Код номенклатуры</code>).</p>
+      </div>
+
+      <div class="card" style="margin-bottom: 18px;">
+        <h3>2. Двойная логистика и корректировки задним числом по SRID</h3>
+        <p><strong>SRID</strong> — уникальный идентификатор конкретного заказа. Сгруппируйте строки по SRID: если по одному заказу прошло два списания прямой логистики или появилась строка <code>Коррекция логистики</code> задним числом, зафиксируйте номера строк и SRID для обращения в поддержку WB в рамках 15-дневного срока.</p>
+      </div>
+
+      <div class="card" style="margin-bottom: 18px;">
+        <h3>3. Разделение расходов для бухгалтерии (УСН / ОСНО)</h3>
+        <p>Логистику, хранение, платную приёмку и продвижение можно учитывать в расходах, а штрафы из столбца <code>Общая сумма штрафов</code> налоговая часто не принимает в уменьшение налога (их выделяют отдельно на счёт <strong>91.02</strong>).</p>
+      </div>
+
+      <div style="display: flex; gap: 12px; flex-wrap: wrap; margin-top: 24px;">
+        <a class="btn btn-solid" href="./demo/index.html" onclick="if(window.ym)ym(115134685,'reachGoal','open_demo');">Проверить .xlsx локально в браузере (бесплатно)</a>
+        <a class="btn" href="./index.html">На главную АктКонтроль</a>
+      </div>
+      <p style="font-size: 13px; color: var(--muted); margin-top: 12px;">
+        Работает на Windows и Mac прямо в браузере, без API-ключей и без отправки файлов на сервер (офлайн-демо до 29.12.2026).
+      </p>
+    </main>
+    <noscript><div><img src="https://mc.yandex.ru/watch/115134685" style="position:absolute;left:-9999px;" alt="" /></div></noscript>
+  </body>
+</html>
