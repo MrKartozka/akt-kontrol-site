@@ -16,6 +16,34 @@
     <meta property="og:description" content="Локальная программа для Windows: сверяет акт Вайлдберриз с банковской выпиской до копейки без интернета и ключей." />
     <meta property="og:image" content="https://mrkartozka.github.io/akt-kontrol-site/assets/screen-review.png" />
     <link rel="stylesheet" href="./styles.css" />
+    <!-- Yandex.Metrika counter (только витрина; в офлайн-демо demo/index.html счётчика нет, Вебвизор отключён) -->
+    <script type="text/javascript">
+      (function (m, e, t, r, i, k, a) {
+        m[i] =
+          m[i] ||
+          function () {
+            (m[i].a = m[i].a || []).push(arguments);
+          };
+        m[i].l = 1 * new Date();
+        for (var j = 0; j < document.scripts.length; j++) {
+          if (document.scripts[j].src === r) {
+            return;
+          }
+        }
+        (k = e.createElement(t)),
+          (a = e.getElementsByTagName(t)[0]),
+          (k.async = 1),
+          (k.src = r),
+          a.parentNode.insertBefore(k, a);
+      })(window, document, 'script', 'https://mc.yandex.ru/metrika/tag.js', 'ym');
+      ym(115134685, 'init', {
+        clickmap: false,
+        trackLinks: true,
+        accurateTrackBounce: true,
+        webvisor: false,
+      });
+    </script>
+    <!-- /Yandex.Metrika counter -->
   </head>
   <body>
     <header class="site-header">
@@ -339,6 +367,22 @@
         });
         out.appendChild(copyBtn);
       });
+
+      document.addEventListener('click', function (ev) {
+        var el = ev.target && ev.target.closest ? ev.target.closest('a') : null;
+        if (!el || typeof window.ym !== 'function') return;
+        var href = el.getAttribute('href') || '';
+        if (href.indexOf('demo/index.html') !== -1) {
+          window.ym(115134685, 'reachGoal', 'open_demo');
+        } else if (href.indexOf('t.me/prostoDev') !== -1) {
+          window.ym(115134685, 'reachGoal', 'open_telegram');
+        } else if (href.indexOf('mailto:') === 0) {
+          window.ym(115134685, 'reachGoal', 'open_email');
+        }
+      });
     </script>
+    <noscript>
+      <div><img src="https://mc.yandex.ru/watch/115134685" style="position: absolute; left: -9999px;" alt="" /></div>
+    </noscript>
   </body>
 </html>
