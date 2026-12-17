@@ -69,7 +69,7 @@
               Работает прямо в браузере на Windows и Mac (100% локально, без установки и передачи файлов на сервер). Сверяет выплаты Wildberries (ООО «РВБ») и Ozon (ООО «Интернет Решения») с выпиской банка до копейки, собирает 3-листовой Excel и готовый текст возражений для ЛК.
             </p>
             <div class="hero-cta">
-              <a class="btn btn-solid" href="./demo/index.html">Попробовать демо в браузере</a>
+              <a class="btn btn-solid" href="./demo/">Попробовать демо в браузере</a>
               <a class="btn" href="#pilot-request">Получить полную версию</a>
               <a class="btn" href="https://t.me/prostoDev" target="_blank" rel="noopener">Телеграм</a>
               <span class="cta-note">Windows и Mac · Без скачивания и паролей · Демо до 29.12.2026</span>
@@ -374,7 +374,7 @@
         var el = ev.target && ev.target.closest ? ev.target.closest('a') : null;
         if (!el || typeof window.ym !== 'function') return;
         var href = el.getAttribute('href') || '';
-        if (href.indexOf('demo/index.html') !== -1) {
+        if (href.indexOf('demo/') !== -1) {
           window.ym(115134685, 'reachGoal', 'open_demo');
         } else if (href.indexOf('t.me/prostoDev') !== -1) {
           window.ym(115134685, 'reachGoal', 'open_telegram');
